@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetri IT Systems - Employee Payslip Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --light-green: #F6FFED;
+            --black: #131313;
+            --purple: #3C3084;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        /* Login Page Styles */
+        .login-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1400px;
+            width: 100%;
+            gap: 0;
+            background: white;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        /* Left Section */
+        .left-section {
+            background: white;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Logo and Company Name */
+        .company-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .logo-circle {
+            width: 180px;
+            height: 180px;
+            border: 5px solid #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: white;
+        }
+
+        .logo-content {
+            text-align: center;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 10px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--purple);
+            line-height: 1.2;
+        }
+
+        .logo-subtext {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--purple);
+            margin-top: 2px;
+        }
+
+        .company-title-section {
+            flex: 1;
+        }
+
+        .company-title-section h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--purple);
+            line-height: 1.1;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .company-title-section p {
+            font-size: 24px;
+            color: var(--purple);
+            font-weight: 500;
+        }
+
+        /* Illustration */
+        .illustration-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .illustration {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        /* Right Section */
+        .right-section {
+            background: var(--light-green);
+            padding: 80px 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top-left-radius: 50px;
+            border-bottom-left-radius: 50px;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 60px;
+            border-radius: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .welcome-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--purple);
+            margin-bottom: 8px;
+        }
+
+        .welcome-text p {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--purple);
+        }
+
+        /* Form Styles */
+        .login-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-wrapper:focus-within {
+            box-shadow: 0 4px 12px rgba(60, 48, 132, 0.15);
+        }
+
+        .input-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--black);
+            min-width: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 18px;
+            color: var(--black);
+            font-family: 'Poppins', sans-serif;
+            background: transparent;
+            font-weight: 500;
+        }
+
+        input::placeholder {
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        /* Remember me and Forgot Password */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .remember-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .custom-radio {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .custom-radio::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--black);
+            border-radius: 50%;
+            display: none;
+        }
+
+        input[type="checkbox"]:checked + .custom-radio::after {
+            display: block;
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        .remember-label {
+            font-size: 18px;
+            color: var(--black);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            font-size: 18px;
+            color: var(--black);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Login Button */
+        .login-button {
+            width: 100%;
+            background: var(--purple);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 50px;
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(60, 48, 132, 0.3);
+        }
+
+        .login-button:hover {
+            background: #2a1f5c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(60, 48, 132, 0.4);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        /* Payslip Generator Page Styles (Hidden by default) */
+        .payslip-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .payslip-container.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--purple);
+            margin-bottom: 5px;
+        }
+
+        .header-left p {
+            font-size: 18px;
+            color: var(--purple);
+            font-weight: 500;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-btn {
+            background: white;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background: var(--light-green);
+        }
+
+        .logout-btn {
+            background: var(--purple);
+            color: white;
+            border: none;
+        }
+
+        .logout-btn:hover {
+            background: #2a1f5c;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 40px;
+            background: var(--light-green);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .company-header-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            border: 4px solid #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-svg {
+            width: 80px;
+            height: 80px;
+        }
+
+        .company-info-input {
+            flex: 1;
+        }
+
+        .month-section {
+            text-align: right;
+        }
+
+        .section-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-green);
+        }
+
+        .section-header::after {
+            content: '*';
+            color: red;
+            margin-left: 5px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .input-field {
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(60, 48, 132, 0.1);
+        }
+
+        .income-section {
+            margin-bottom: 40px;
+        }
+
+        .income-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .income-box {
+            background: var(--light-green);
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .box-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .earnings-items,
+        .deduction-items {
+            margin-bottom: 15px;
+        }
+
+        .add-item-btn {
+            background: var(--purple);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .add-item-btn:hover {
+            background: #2a1f5c;
+        }
+
+        .item-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .item-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .remove-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .total-display {
+            background: var(--purple);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .generate-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .generate-btn {
+            background: var(--purple);
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(60, 48, 132, 0.3);
+        }
+
+        .generate-btn:hover {
+            background: #2a1f5c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(60, 48, 132, 0.4);
+        }
+
+        /* Generated Payslip */
+        .payslip-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+            margin-top: 40px;
+        }
+
+        .payslip-preview.show {
+            display: block;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .preview-company {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .preview-logo {
+            width: 100px;
+            height: 100px;
+            border: 3px solid #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-company-info h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .preview-company-info p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .preview-month {
+            text-align: right;
+        }
+
+        .preview-month p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .preview-month h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .preview-summary {
+            margin-bottom: 40px;
+        }
+
+        .summary-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .summary-item {
+            display: flex;
+            font-size: 15px;
+        }
+
+        .summary-label {
+            min-width: 150px;
+            color: #666;
+        }
+
+        .summary-colon {
+            margin: 0 10px;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .preview-income {
+            margin-bottom: 40px;
+        }
+
+        .income-preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .income-preview-box {
+            background: var(--light-green);
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .preview-box-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+            font-weight: 700;
+        }
+
+        .preview-items {
+            padding: 20px;
+        }
+
+        .preview-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .preview-total {
+            background: var(--purple);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .net-payable-preview {
+            background: var(--light-green);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .net-payable-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .net-payable-left h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .net-payable-left p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .net-amount-badge {
+            background: var(--purple);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .words-display {
+            text-align: center;
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .print-btn, .edit-btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .print-btn:hover {
+            background: #45a049;
+        }
+
+        .edit-btn {
+            background: white;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+        }
+
+        .edit-btn:hover {
+            background: var(--light-green);
+        }
+
+        @media print {
+            .header, .form-container, .action-buttons {
+                display: none;
+            }
+            
+            .payslip-preview {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .input-grid,
+            .income-grid,
+            .income-preview-grid,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .form-container,
+            .payslip-preview {
+                padding: 25px;
+            }
+            
+            /* Responsive login */
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .right-section {
+                border-radius: 0;
+            }
+
+            .company-title-section h1 {
+                font-size: 42px;
+            }
+
+            .company-title-section p {
+                font-size: 20px;
+            }
+
+            .welcome-text h2 {
+                font-size: 32px;
+            }
+
+            .welcome-text p {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page (Initially Visible) -->
+    <div class="login-wrapper" id="loginPage">
+        <!-- Left Section -->
+        <div class="left-section">
+            <div class="company-header">
+                <div class="logo-circle">
+                    <div class="logo-content">
+                        <svg class="logo-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="25" r="10" fill="#4CAF50"/>
+                            <path d="M25 55C25 47 31 42 40 42C49 42 55 47 55 55V60H25V55Z" fill="#4CAF50"/>
+                            <rect x="50" y="45" width="6" height="15" fill="#FFB74D" rx="1"/>
+                            <rect x="58" y="38" width="6" height="22" fill="#81C784" rx="1"/>
+                            <rect x="66" y="50" width="6" height="10" fill="#4CAF50" rx="1"/>
+                        </svg>
+                        <div class="logo-text">Vetri<br>IT SYSTEMS</div>
+                        <div class="logo-subtext">PVT LTD</div>
+                    </div>
+                </div>
+                <div class="company-title-section">
+                    <h1>VETRI IT SYSTEMS</h1>
+                    <p>-Employee Payslip-</p>
+                </div>
+            </div>
+
+            <div class="illustration-container">
+                <div class="illustration">
+                    <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Decorative leaves left -->
+                        <path d="M80 120C65 140 60 160 70 180C80 200 100 195 110 185" stroke="#4CAF50" stroke-width="4" fill="none"/>
+                        <ellipse cx="75" cy="130" rx="25" ry="35" fill="#4CAF50" opacity="0.7"/>
+                        <ellipse cx="95" cy="175" rx="20" ry="30" fill="#66BB6A" opacity="0.7"/>
+                        <ellipse cx="55" cy="165" rx="18" ry="28" fill="#81C784" opacity="0.7"/>
+
+                        <!-- Decorative leaves right -->
+                        <path d="M520 180C535 200 540 220 530 240C520 260 500 255 490 245" stroke="#4CAF50" stroke-width="4" fill="none"/>
+                        <ellipse cx="525" cy="190" rx="25" ry="35" fill="#4CAF50" opacity="0.7"/>
+                        <ellipse cx="505" cy="235" rx="20" ry="30" fill="#66BB6A" opacity="0.7"/>
+
+                        <!-- Phone -->
+                        <rect x="80" y="300" width="100" height="160" rx="12" fill="#E8F5E9" stroke="#4CAF50" stroke-width="4"/>
+                        <rect x="95" y="320" width="70" height="110" rx="6" fill="white"/>
+                        <circle cx="130" cy="445" r="8" fill="#4CAF50"/>
+                        <!-- Phone screen lines -->
+                        <line x1="105" y1="335" x2="155" y2="335" stroke="#C8E6C9" stroke-width="3"/>
+                        <line x1="105" y1="350" x2="155" y2="350" stroke="#C8E6C9" stroke-width="3"/>
+                        <line x1="105" y1="365" x2="145" y2="365" stroke="#C8E6C9" stroke-width="3"/>
+                        <rect x="105" y="385" width="18" height="18" rx="3" fill="#E1BEE7"/>
+                        <rect x="128" y="385" width="18" height="18" rx="3" fill="#E1BEE7"/>
+                        <rect x="105" y="408" width="18" height="18" rx="3" fill="#E1BEE7"/>
+                        <rect x="128" y="408" width="18" height="18" rx="3" fill="#E1BEE7"/>
+
+                        <!-- Document with checkmark -->
+                        <rect x="220" y="180" width="100" height="130" rx="8" fill="#3C3084"/>
+                        <rect x="230" y="195" width="80" height="100" rx="5" fill="#4CAF50"/>
+                        <circle cx="270" cy="235" r="25" fill="white"/>
+                        <path d="M258 235L267 244L282 225" stroke="#4CAF50" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+                        <!-- Computer/Monitor -->
+                        <rect x="240" y="320" width="180" height="120" rx="8" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="3"/>
+                        <line x1="260" y1="340" x2="360" y2="340" stroke="#3C3084" stroke-width="3"/>
+                        <line x1="260" y1="360" x2="400" y2="360" stroke="#E0E0E0" stroke-width="2"/>
+                        <line x1="260" y1="375" x2="380" y2="375" stroke="#E0E0E0" stroke-width="2"/>
+                        <line x1="260" y1="390" x2="390" y2="390" stroke="#E0E0E0" stroke-width="2"/>
+                        <line x1="260" y1="405" x2="370" y2="405" stroke="#E0E0E0" stroke-width="2"/>
+                        <rect x="280" y="440" width="100" height="8" rx="4" fill="#9E9E9E"/>
+                        <ellipse cx="330" cy="460" rx="60" ry="8" fill="#B39DDB" opacity="0.3"/>
+
+                        <!-- Person -->
+                        <ellipse cx="380" cy="230" r="32" fill="#FFCCBC"/>
+                        <!-- Hair -->
+                        <path d="M350 215C350 205 365 195 380 195C395 195 410 205 410 215" fill="#5D4037"/>
+                        
+                        <!-- Body -->
+                        <path d="M340 280C340 260 355 245 380 245C405 245 420 260 420 280V330H340V280Z" fill="#3C3084"/>
+                        
+                        <!-- Arms -->
+                        <rect x="325" y="270" width="12" height="50" rx="6" fill="#FFCCBC"/>
+                        <rect x="423" y="270" width="12" height="50" rx="6" fill="#FFCCBC"/>
+                        
+                        <!-- White shirt collar -->
+                        <path d="M365 250L375 260L380 255L385 260L395 250" fill="white"/>
+                        
+                        <!-- Phone in hand -->
+                        <rect x="428" y="285" width="25" height="40" rx="4" fill="#3C3084"/>
+                        <rect x="431" y="290" width="19" height="30" rx="2" fill="#E8F5E9"/>
+                        
+                        <!-- Legs -->
+                        <rect x="360" y="330" width="18" height="50" rx="9" fill="#3C3084"/>
+                        <rect x="382" y="330" width="18" height="50" rx="9" fill="#3C3084"/>
+                        
+                        <!-- Shoes -->
+                        <ellipse cx="369" cy="380" rx="14" ry="8" fill="#5D4037"/>
+                        <ellipse cx="391" cy="380" rx="14" ry="8" fill="#5D4037"/>
+
+                        <!-- Stacked boxes/coins at bottom -->
+                        <rect x="460" y="410" width="35" height="25" fill="#FFB74D"/>
+                        <rect x="460" y="390" width="35" height="20" fill="#FFA726"/>
+                        <rect x="500" y="420" width="30" height="15" fill="#FFB74D"/>
+                        <rect x="500" y="405" width="30" height="15" fill="#FFA726"/>
+                        <rect x="535" y="425" width="25" height="10" fill="#FFB74D"/>
+
+                        <!-- Shadow under person -->
+                        <ellipse cx="380" cy="385" rx="60" ry="10" fill="#B39DDB" opacity="0.3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right-section">
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h2>Hello, Welcome Back!</h2>
+                    <p>Login to continue</p>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <input type="text" id="username" placeholder="Username/Email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </div>
+                            <input type="password" id="password" placeholder="Password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <div class="remember-wrapper">
+                            <input type="checkbox" id="remember">
+                            <label for="remember" class="custom-radio"></label>
+                            <label for="remember" class="remember-label">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-link">Forget Password?</a>
+                    </div>
+
+                    <button type="submit" class="login-button">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payslip Generator Page (Initially Hidden) -->
+    <div class="payslip-container" id="payslipPage">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>VETRI IT SYSTEMS</h1>
+                <p>-Employee Payslip-</p>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" onclick="window.location.reload()">Generate Payslip</button>
+                <button class="header-btn logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="page-title">EMPLOYEE PAYSLIP GENERATOR</div>
+
+            <!-- Input Form -->
+            <div class="form-container" id="formContainer">
+                <!-- Company Header -->
+                <div class="company-header-section">
+                    <div class="logo-container">
+                        <svg class="logo-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="25" r="10" fill="#4CAF50"/>
+                            <path d="M25 55C25 47 31 42 40 42C49 42 55 47 55 55V60H25V55Z" fill="#4CAF50"/>
+                            <rect x="50" y="45" width="6" height="15" fill="#FFB74D" rx="1"/>
+                            <rect x="58" y="38" width="6" height="22" fill="#81C784" rx="1"/>
+                            <rect x="66" y="50" width="6" height="10" fill="#4CAF50" rx="1"/>
+                        </svg>
+                    </div>
+                    <div class="company-info-input">
+                        <h2 style="font-size: 24px; margin-bottom: 15px; color: var(--black);">VETRI IT SYSTEMS PVT LTD.,</h2>
+                        <p style="color: #666;">Shanthi complex, Second floor,</p>
+                        <p style="color: #666;">Surandai, Tenkasi - 627 859</p>
+                        <p style="color: #666;">India</p>
+                    </div>
+                    <div class="month-section">
+                        <p style="font-size: 14px; color: #666; margin-bottom: 8px;">Payslip for the Month</p>
+                        <input type="month" id="payslipMonth" class="input-field" required>
+                    </div>
+                </div>
+
+                <!-- Employee Summary -->
+                <div class="section-header">Employee Pay Summary</div>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label class="input-label">Employee Name</label>
+                        <input type="text" id="empName" class="input-field" placeholder="Enter employee name" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Paid Days</label>
+                        <input type="number" id="paidDays" class="input-field" placeholder="26" value="26" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Employee ID</label>
+                        <input type="text" id="empId" class="input-field" placeholder="Enter employee ID" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Loss of Pay Days</label>
+                        <input type="number" id="lopDays" class="input-field" placeholder="0" value="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Pay Period Start</label>
+                        <input type="date" id="payPeriodStart" class="input-field" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Pay Period End</label>
+                        <input type="date" id="payPeriodEnd" class="input-field" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Payment Date</label>
+                        <input type="date" id="paymentDate" class="input-field" required>
+                    </div>
+                </div>
+
+                <!-- Income Details -->
+                <div class="income-section">
+                    <div class="section-header">Income Details</div>
+                    <div class="income-grid">
+                        <!-- Earnings -->
+                        <div class="income-box">
+                            <div class="box-title">Earnings</div>
+                            <div class="earnings-items" id="earningsItems">
+                                <div class="item-row">
+                                    <input type="text" class="item-input" placeholder="Item name" value="Basic">
+                                    <input type="number" class="item-input" placeholder="Amount" value="15000">
+                                    <button class="remove-btn" onclick="removeItem(this)">×</button>
+                                </div>
+                                <div class="item-row">
+                                    <input type="text" class="item-input" placeholder="Item name" value="Incentive">
+                                    <input type="number" class="item-input" placeholder="Amount" value="1000">
+                                    <button class="remove-btn" onclick="removeItem(this)">×</button>
+                                </div>
+                            </div>
+                            <button class="add-item-btn" onclick="addEarningItem()">+ Add Earning</button>
+                            <div class="total-display">
+                                Gross Earnings: ₹ <span id="grossEarnings">16,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Deductions -->
+                        <div class="income-box">
+                            <div class="box-title">Deductions</div>
+                            <div class="deduction-items" id="deductionItems">
+                                <div class="item-row">
+                                    <input type="text" class="item-input" placeholder="Item name" value="Income Tax">
+                                    <input type="number" class="item-input" placeholder="Amount" value="500">
+                                    <button class="remove-btn" onclick="removeItem(this)">×</button>
+                                </div>
+                            </div>
+                            <button class="add-item-btn" onclick="addDeductionItem()">+ Add Deduction</button>
+                            <div class="total-display">
+                                Total Deduction: ₹ <span id="totalDeduction">500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="generate-section">
+                    <button class="generate-btn" onclick="generatePayslip()">Generate Payslip</button>
+                </div>
+            </div>
+
+            <!-- Payslip Preview -->
+            <div class="payslip-preview" id="payslipPreview">
+                <div class="preview-header">
+                    <div class="preview-company">
+                        <div class="preview-logo">
+                            <svg style="width: 60px; height: 60px;" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="40" cy="25" r="10" fill="#4CAF50"/>
+                                <path d="M25 55C25 47 31 42 40 42C49 42 55 47 55 55V60H25V55Z" fill="#4CAF50"/>
+                                <rect x="50" y="45" width="6" height="15" fill="#FFB74D" rx="1"/>
+                                <rect x="58" y="38" width="6" height="22" fill="#81C784" rx="1"/>
+                                <rect x="66" y="50" width="6" height="10" fill="#4CAF50" rx="1"/>
+                            </svg>
+                        </div>
+                        <div class="preview-company-info">
+                            <h2>VETRI IT SYSTEMS PVT LTD.,</h2>
+                            <p>Shanthi complex, Second floor,</p>
+                            <p>Surandai, Tenkasi - 627 859</p>
+                            <p>India</p>
+                        </div>
+                    </div>
+                    <div class="preview-month">
+                        <p>Payslip for the Month</p>
+                        <h3 id="previewMonth">OCTOBER 2025</h3>
+                    </div>
+                </div>
+
+                <div class="preview-summary">
+                    <div class="summary-title">Employee Pay Summary*</div>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Employee Name</span>
+                            <span class="summary-colon">:</span>
+                            <span class="summary-value" id="previewEmpName">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Paid Days</span>
+                            <span class="summary-colon">:</span>
+                            <span class="summary-value" id="previewPaidDays">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Employee ID</span>
+                            <span class="summary-colon">:</span>
+                            <span class="summary-value" id="previewEmpId">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Loss of Pay Days</span>
+                            <span class="summary-colon">:</span>
+                            <span class="summary-value" id="previewLopDays">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Pay Period</span>
+                            <span class="summary-colon">:</span>
+                            <span class="summary-value" id="previewPayPeriod">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Payment Date</span>
+                            <span class="summary-colon">:</span>
+                            <span class="summary-value" id="previewPaymentDate">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-income">
+                    <div class="summary-title">Income Details*</div>
+                    <div class="income-preview-grid">
+                        <!-- Earnings Preview -->
+                        <div class="income-preview-box">
+                            <div class="preview-box-header">
+                                <span>Earnings</span>
+                                <span>Amount</span>
+                            </div>
+                            <div class="preview-items" id="previewEarnings">
+                                <!-- Dynamic content -->
+                            </div>
+                            <div class="preview-total">
+                                <span>Gross Earnings</span>
+                                <span id="previewGrossEarnings">₹ 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Deductions Preview -->
+                        <div class="income-preview-box">
+                            <div class="preview-box-header">
+                                <span>Deduction</span>
+                                <span>Amount</span>
+                            </div>
+                            <div class="preview-items" id="previewDeductions">
+                                <!-- Dynamic content -->
+                            </div>
+                            <div class="preview-total">
+                                <span>Total Deduction</span>
+                                <span id="previewTotalDeduction">₹ 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="net-payable-preview">
+                    <div class="net-payable-content">
+                        <div class="net-payable-left">
+                            <h3>TOTAL NET PAYABLE</h3>
+                            <p>Gross Earnings - Total Deduction</p>
+                        </div>
+                        <div class="net-amount-badge" id="netPayable">₹ 0</div>
+                    </div>
+                </div>
+
+                <div class="words-display" id="amountWords">
+                    Amount in words : -
+                </div>
+
+                <div class="action-buttons">
+                    <button class="print-btn" onclick="window.print()">Print Payslip</button>
+                    <button class="edit-btn" onclick="editPayslip()">Edit Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is already logged in
+        window.onload = function() {
+            const isLoggedIn = sessionStorage.getItem('userLoggedIn');
+            if (isLoggedIn) {
+                showPayslipPage();
+            }
+            
+            // Set default dates
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            
+            document.getElementById('payPeriodStart').valueAsDate = firstDay;
+            document.getElementById('payPeriodEnd').valueAsDate = lastDay;
+            document.getElementById('paymentDate').valueAsDate = lastDay;
+            
+            // Set default month
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            document.getElementById('payslipMonth').value = `${year}-${month}`;
+            
+            // Initialize calculations
+            calculateTotals();
+        };
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Define valid credentials
+            const validUsers = {
+                'admin': 'admin123',
+                'vetri': 'vetri123',
+                'employee': 'emp123'
+            };
+            
+            if (validUsers[username] && validUsers[username] === password) {
+                // Store login session
+                sessionStorage.setItem('userLoggedIn', 'true');
+                sessionStorage.setItem('username', username);
+                
+                // Show success message and switch to payslip page
+                alert('Login successful! Welcome, ' + username + '!');
+                showPayslipPage();
+            } else {
+                alert('Invalid username or password!\n\nValid credentials:\n• Username: admin | Password: admin123\n• Username: vetri | Password: vetri123\n• Username: employee | Password: emp123');
+            }
+        });
+
+        // Show payslip page
+        function showPayslipPage() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('payslipPage').classList.add('show');
+            document.body.style.background = '#f5f5f5';
+        }
+
+        // Show login page
+        function showLoginPage() {
+            document.getElementById('loginPage').style.display = 'grid';
+            document.getElementById('payslipPage').classList.remove('show');
+            document.body.style.background = '#f8f8f8';
+        }
+
+        // Calculate totals
+        function calculateTotals() {
+            let grossEarnings = 0;
+            let totalDeduction = 0;
+
+            // Calculate earnings
+            document.querySelectorAll('#earningsItems .item-row').forEach(row => {
+                const amount = parseFloat(row.querySelectorAll('input')[1].value) || 0;
+                grossEarnings += amount;
+            });
+
+            // Calculate deductions
+            document.querySelectorAll('#deductionItems .item-row').forEach(row => {
+                const amount = parseFloat(row.querySelectorAll('input')[1].value) || 0;
+                totalDeduction += amount;
+            });
+
+            document.getElementById('grossEarnings').textContent = grossEarnings.toLocaleString('en-IN');
+            document.getElementById('totalDeduction').textContent = totalDeduction.toLocaleString('en-IN');
+        }
+
+        // Add earning item
+        function addEarningItem() {
+            const container = document.getElementById('earningsItems');
+            const div = document.createElement('div');
+            div.className = 'item-row';
+            div.innerHTML = `
+                <input type="text" class="item-input" placeholder="Item name">
+                <input type="number" class="item-input" placeholder="Amount" oninput="calculateTotals()">
+                <button class="remove-btn" onclick="removeItem(this)">×</button>
+            `;
+            container.appendChild(div);
+        }
+
+        // Add deduction item
+        function addDeductionItem() {
+            const container = document.getElementById('deductionItems');
+            const div = document.createElement('div');
+            div.className = 'item-row';
+            div.innerHTML = `
+                <input type="text" class="item-input" placeholder="Item name">
+                <input type="number" class="item-input" placeholder="Amount" oninput="calculateTotals()">
+                <button class="remove-btn" onclick="removeItem(this)">×</button>
+            `;
+            container.appendChild(div);
+        }
+
+        // Remove item
+        function removeItem(btn) {
+            btn.parentElement.remove();
+            calculateTotals();
+        }
+
+        // Number to words
+        function numberToWords(num) {
+            const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+            const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+            const teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+
+            if (num === 0) return 'Zero';
+
+            let words = '';
+            
+            if (num >= 100000) {
+                const lakhs = Math.floor(num / 100000);
+                words += numberToWords(lakhs) + ' Lakh ';
+                num %= 100000;
+            }
+
+            if (num >= 1000) {
+                const thousands = Math.floor(num / 1000);
+                words += numberToWords(thousands) + ' Thousand ';
+                num %= 1000;
+            }
+
+            if (num >= 100) {
+                words += ones[Math.floor(num / 100)] + ' Hundred ';
+                num %= 100;
+            }
+
+            if (num >= 20) {
+                words += tens[Math.floor(num / 10)] + ' ';
+                num %= 10;
+            } else if (num >= 10) {
+                words += teens[num - 10] + ' ';
+                return words.trim();
+            }
+
+            if (num > 0) {
+                words += ones[num] + ' ';
+            }
+
+            return words.trim();
+        }
+
+        // Format date
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+        }
+
+        // Generate payslip
+        function generatePayslip() {
+            // Validate inputs
+            const empName = document.getElementById('empName').value;
+            const empId = document.getElementById('empId').value;
+            const payslipMonth = document.getElementById('payslipMonth').value;
+
+            if (!empName || !empId || !payslipMonth) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            // Get values
+            const paidDays = document.getElementById('paidDays').value;
+            const lopDays = document.getElementById('lopDays').value;
+            const payPeriodStart = document.getElementById('payPeriodStart').value;
+            const payPeriodEnd = document.getElementById('payPeriodEnd').value;
+            const paymentDate = document.getElementById('paymentDate').value;
+
+            // Set employee summary
+            document.getElementById('previewEmpName').textContent = empName;
+            document.getElementById('previewEmpId').textContent = empId;
+            document.getElementById('previewPaidDays').textContent = paidDays;
+            document.getElementById('previewLopDays').textContent = lopDays;
+            document.getElementById('previewPayPeriod').textContent = `${formatDate(payPeriodStart)} - ${formatDate(payPeriodEnd)}`;
+            document.getElementById('previewPaymentDate').textContent = formatDate(paymentDate);
+
+            // Set month
+            const monthDate = new Date(payslipMonth + '-01');
+            const monthName = monthDate.toLocaleString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+            document.getElementById('previewMonth').textContent = monthName;
+
+            // Generate earnings
+            let grossEarnings = 0;
+            let earningsHTML = '';
+            document.querySelectorAll('#earningsItems .item-row').forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                const name = inputs[0].value;
+                const amount = parseFloat(inputs[1].value) || 0;
+                grossEarnings += amount;
+                earningsHTML += `
+                    <div class="preview-item">
+                        <span>${name}</span>
+                        <span>₹ ${amount.toLocaleString('en-IN')}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('previewEarnings').innerHTML = earningsHTML;
+            document.getElementById('previewGrossEarnings').textContent = `₹ ${grossEarnings.toLocaleString('en-IN')}`;
+
+            // Generate deductions
+            let totalDeduction = 0;
+            let deductionsHTML = '';
+            document.querySelectorAll('#deductionItems .item-row').forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                const name = inputs[0].value;
+                const amount = parseFloat(inputs[1].value) || 0;
+                totalDeduction += amount;
+                deductionsHTML += `
+                    <div class="preview-item">
+                        <span>${name}</span>
+                        <span>₹ ${amount.toLocaleString('en-IN')}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('previewDeductions').innerHTML = deductionsHTML;
+            document.getElementById('previewTotalDeduction').textContent = `₹ ${totalDeduction.toLocaleString('en-IN')}`;
+
+            // Calculate net payable
+            const netPayable = grossEarnings - totalDeduction;
+            document.getElementById('netPayable').textContent = `₹ ${netPayable.toLocaleString('en-IN')}`;
+
+            // Convert to words
+            const words = numberToWords(netPayable);
+            document.getElementById('amountWords').textContent = `Amount in words : Indian Rupee ${words} Only`;
+
+            // Show preview, hide form
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('payslipPreview').classList.add('show');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Edit payslip
+        function editPayslip() {
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('payslipPreview').classList.remove('show');
+            window.scrollTo(0, 0);
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear session data
+                sessionStorage.clear();
+                // Show login page
+                showLoginPage();
+                // Clear login form
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
